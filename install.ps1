@@ -1,4 +1,4 @@
-param([ValidateNotNullOrEmpty()][string]$Version = 'latest', [ValidateSet('host','launcher')][string]$Role = 'host')
+param([ValidateNotNullOrEmpty()][string]$Version = 'latest', [ValidateSet('host','launcher')][string]$Role = 'host', [switch]$SkipMcp)
 $ErrorActionPreference = 'Stop'
 $docs = 'https://raw.githubusercontent.com/Cortivar/platform-docs/main'
 # An emulated x64 process on Windows ARM64 may report AMD64 in its environment.
@@ -60,3 +60,13 @@ try {
     if ($Role -eq 'host') { & $exe install meltemia $package; if ($LASTEXITCODE -ne 0) { throw 'Knowledge install failed.' } }
     Write-Output "Installed $Version. Run: & '$exe'"
 } finally { Remove-Item -LiteralPath $stage -Recurse -Force }
+
+if (!$SkipMcp -and $Role -eq 'host' -and !$env:CI -and $Host.Name -eq 'ConsoleHost' -and
+    ![Console]::IsInputRedirected -and ![Console]::IsOutputRedirected -and
+    !([Environment]::GetCommandLineArgs() -like '-noni*') -and
+    ((& $exe --help) -match 'cortivar setup mcp ')) {
+    if ((Read-Host 'Register MCP tools for all projects in OpenCode, Codex or Claude Code now? [y/N]') -in @('y','yes')) {
+        & $exe setup mcp
+        if ($LASTEXITCODE -ne 0) { Write-Warning "Cortivar is installed. To retry registration, run: & '$exe' setup mcp" }
+    }
+}

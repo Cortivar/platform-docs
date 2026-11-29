@@ -38,6 +38,19 @@ interval. To cancel a queued or running job, use `cortivar jobs cancel RUN_ID`.
 
 ## Connect an agent
 
+**With `cortivar setup mcp` (after v0.0.5):** accept the full installer's
+optional registration offer, run that command, or open **Tool Desk → Installed
+tools → Connect an agent (MCP)**. Choose Knowledge, Work Journal, Workflows or
+Requirements, then **Add to all … projects** for the client you use. Review the
+scope and command before saving. The client must be installed on this machine.
+
+For **Work Journal**, select **Private journal on this machine** to start
+immediately. No Knowledge repository, workspace setup, grants, credentials or
+worker are needed. `cortivar work-journal mcp` connects to that private journal;
+`cortivar work-journal brief` reads it. A global agent can read/write that
+account's journal across projects. Existing shared entries remain separate:
+choose **Shared workspace journal** or continue using a numeric space ID.
+
 **In v0.0.5**, open `cortivar tui` and choose **Connect an agent (MCP)**.
 Select **Knowledge**, or **Work Journal** and a space your agent can read.
 Choose **Start and test server** to check that the adapter starts and can
@@ -69,7 +82,7 @@ codex mcp add cortivar-knowledge -- "$cortivar" mcp
 claude mcp add --scope user --transport stdio cortivar-knowledge -- "$cortivar" mcp
 ```
 
-Check `/mcps` in OpenCode or `/mcp` in Codex or Claude Code. For Work Journal,
+Check `/mcps` in OpenCode or `/mcp` in Codex or Claude Code. For a shared Work Journal,
 run `cortivar work-journal projects` to find your space ID. For example, for
 space 12 use `cortivar-work-journal-12` as the server name and `"$cortivar"
 work-journal mcp 12` as the command after `--`.

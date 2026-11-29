@@ -37,6 +37,14 @@ The short URLs point to the installer scripts in this repository. In PowerShell,
 `irm` downloads the script and `iex` runs it.
 
 **Expected:** the installer prints the version and the full launcher path.
+With a release that lists `cortivar setup mcp` in `--help` (after v0.0.5),
+the interactive full installer also offers to register MCP tools for all projects
+in OpenCode, Codex or Claude Code. Press Enter to skip, or choose an adapter,
+a client and **Save server**. Windows Setup offers **Register global MCP tools**.
+Unattended installs skip the prompt; scripts can explicitly pass `--skip-mcp`
+or `-SkipMcp`. You can register later from **Tool Desk → Installed tools →
+Connect an agent (MCP)**. See [agent setup](docs/operations.md#connect-an-agent).
+
 There’s no Go, Rust or Python toolchain to install. **On Linux x64, the v0.0.1
 workspace host uses Docker and Node 24.** Releases that ship a host ZIP instead
 include PostgreSQL and need neither. Check the

@@ -9,6 +9,42 @@ import {spawnSync} from 'node:child_process'
 import {gzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 const script=new URL('../install.sh',import.meta.url)
+test('piped full install offers opt-in registration on the terminal after selecting the stable launcher', {skip:process.platform!=='linux'}, t => {
+  const home=fs.mkdtempSync(path.join(os.tmpdir(),'mcp install '))
+  t.after(()=>fs.rmSync(home,{recursive:true}))
+  const bin=path.join(home,'bin')
+  fs.mkdirSync(bin)
+  function stub(name,body) {fs.writeFileSync(path.join(bin,name),'#!/bin/sh\n'+body+'\n',{mode:0o700})}
+  stub('uname',"echo 'Darwin arm64'")
+  stub('curl','while [ "$#" -gt 3 ]; do shift; done; cp "$HOME/${1##*/}" "$3"')
+  const launcher=gzipSync(`#!/bin/sh
+case "$1" in
+  install) exit 0;;
+  --help) test -f "$HOME/old" || echo 'cortivar setup mcp   Configure adapters';;
+  setup) test "$2" = mcp && test -t 0 && test "$0" = "$HOME/.local/bin/cortivar" && touch "$HOME/saved";;
+esac\n`)
+  const rows=[]
+  for (const [role,name,data] of [['launcher','desk.gz',launcher],['host','host.zip',Buffer.from('host')]]) {
+    fs.writeFileSync(path.join(home,name),data)
+    rows.push(`${role}-darwin-arm64\t${createHash('sha256').update(data).digest('hex')}\thttps://fixture/${name}`)
+  }
+  fs.writeFileSync(path.join(home,'files.tsv'),rows.join('\n'))
+  fs.writeFileSync(path.join(home,'stable'),'v1.0.0')
+  const env={...process.env,HOME:home,PATH:bin+':'+process.env.PATH,CI:'',TERM:'xterm',INSTALLER:script.pathname}
+  function check(args,input,offered,saved) {
+    const p=spawnSync('script',['-qefc','cat "$INSTALLER" | sh -s -- '+args,'/dev/null'],{env,input,encoding:'utf8',timeout:10000})
+    assert.equal(p.status,0,p.stderr+p.stdout)
+    assert.equal(p.stdout.includes('Register MCP tools'),offered)
+    assert.equal(fs.existsSync(path.join(home,'saved')),saved)
+  }
+  check('','\n',true,false)
+  check('--skip-mcp','y\n',false,false)
+  check('--role launcher','y\n',false,false)
+  check('','yes\n',true,true)
+  fs.unlinkSync(path.join(home,'saved'))
+  fs.writeFileSync(path.join(home,'old'),'')
+  check('--version v0.0.5','y\n',false,false)
+})
 test('Linux x64 uses the pinned package format and never switches launchers after a refused upgrade', t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'linux-catalog-'))
   t.after(() => fs.rmSync(root, {recursive:true}))

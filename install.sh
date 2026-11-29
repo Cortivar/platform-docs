@@ -7,11 +7,13 @@ install_cortivar() (
   docs=https://raw.githubusercontent.com/Cortivar/platform-docs/main
   role=host
   version=latest
+  offer_mcp=yes
   while [ "$#" -gt 0 ]; do
     case "$1" in
       --version) version=${2:?missing version}; shift 2;;
       --role) role=${2:?missing role}; shift 2;;
-      *) echo 'Usage: install.sh [--version vX.Y.Z] [--role host|launcher]' >&2; exit 2;;
+      --skip-mcp) offer_mcp=no; shift;;
+      *) echo 'Usage: install.sh [--version vX.Y.Z] [--role host|launcher] [--skip-mcp]' >&2; exit 2;;
     esac
   done
   case "$role" in host|launcher);; *) echo 'Unknown installation role.' >&2; exit 2;; esac
@@ -85,5 +87,17 @@ install_cortivar() (
   mv -f "$staging/cortivar" "$root/$digest/"
   ln -s "$root/$digest/cortivar" "$staging/link"; mv -f "$staging/link" "$link"
   echo "Installed $version. Run: \"$link\""
+  # stdin may still be the script (curl | sh). Only read a human answer
+  # from the controlling terminal, and only for a launcher with this menu.
+  if [ "$offer_mcp" = yes ] && [ "$role" = host ] && [ -z "${CI:-}" ] &&
+     [ -t 1 ] && [ -t 2 ] && [ "${TERM:-dumb}" != dumb ] &&
+     ( : </dev/tty ) 2>/dev/null && "$link" --help 2>/dev/null | grep -q 'cortivar setup mcp '; then
+    printf 'Register MCP tools for all projects in OpenCode, Codex or Claude Code now? [y/N] '
+    if IFS= read -r reply </dev/tty; then
+      case "$reply" in y|Y|yes|YES|Yes)
+        "$link" setup mcp </dev/tty || echo "Cortivar is installed. To retry registration, run: \"$link\" setup mcp" >&2;;
+      esac
+    fi
+  fi
 )
 install_cortivar "$@"
