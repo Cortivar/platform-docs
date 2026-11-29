@@ -1,0 +1,15 @@
+host-darwin-amd64	17832679dc217b71909c49a3a81b7e8858ed8c168e4a5638af321a2684f82ba8	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-host-darwin-amd64.zip
+host-darwin-arm64	6ef21c198039df4f8d3d06626f5ee1dd8cc0aca4ad290008d20dd71bab3e7047	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-host-darwin-arm64.zip
+host-linux-amd64	9b6d2e45057310068efd7d93626e3c77e01c04e9018c904858192ea21a6645d1	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-host-linux-amd64.zip
+host-linux-arm64	0cc7920b59a7d9cf8e1e8e318cc0dac2e82cd919b51b737a8b3265f0eac42879	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-host-linux-arm64.zip
+host-windows-amd64	a14fd4ffe68bf9e0fa7f0fae01dffc5bac669e3ee72452eeea17a91b9a86690b	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-host-windows-amd64.zip
+host-windows-arm64	cbc22d533e89f08746b0c14240024e77ec408463e6a271b46168d0bea791c16d	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-host-windows-arm64.zip
+launcher-darwin-amd64	f8de51ede58751d64f8a4f671628dd6a1fc4591c5658da557fc53c8df1ac2988	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-darwin-amd64.gz
+launcher-darwin-arm64	39ae8fc790d3134fd5804df3153b8a4a21a3f84df227dbbff4732405d3f563e5	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-darwin-arm64.gz
+launcher-linux-amd64	0fd0230b9276abd8b2d93e918d26cddd5820a7562e2279539b3496021e9cd5ce	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-linux-amd64.gz
+launcher-linux-arm64	baac7b9c0dbe22010d3c353e3c8ff399e902586acf7f6788d182eb0d081ec542	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-linux-arm64.gz
+launcher-windows-amd64	8e9776c12655153be8be6ea2dd643c4a69248f44f1084ee06ddd453fb712630b	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-windows-amd64.exe
+launcher-windows-arm64	dd4f972d8edb2e66cf8baa07a930b65604cf7db322cac839abc8398d78114bb1	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-windows-arm64.exe
+script-windows	5e7554cd2862f1df870364791fb86a3eae297893448b706959ab1a5095f7be7b	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/Install-Cortivar.ps1
+setup-windows	4aa5b2ea578c95c0d60ddcc713081b5aab4a5893d9a90cacfbcd41c4fc093112	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/Cortivar-Setup.exe
+worker-linux-amd64	0f897f59f198050870d6a8b94a002f32d24e4758907a0c4ab5e812e382f7dad7	https://github.com/Cortivar/platform-docs/releases/download/v0.0.6/cortivar-host-linux-amd64.gz
